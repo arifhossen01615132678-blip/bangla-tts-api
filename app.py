@@ -14,25 +14,33 @@ app.add_middleware(
 )
 
 VOICES = {
+    "bd_female": "bn-BD-NabanitaNeural",
+    "bd_male": "bn-BD-PradeepNeural",
+    "in_female": "bn-IN-TanishaaNeural",
+    "in_male": "bn-IN-BashkarNeural",
     "female": "bn-BD-NabanitaNeural",
     "male": "bn-BD-PradeepNeural",
 }
-
 
 @app.get("/")
 def home():
     return {"status": "ok"}
 
-
 @app.get("/tts")
 async def tts(
     text: str = Query(..., min_length=1, max_length=1000),
-    voice: str = Query("female"),
+    voice: str = Query("bd_male"),
     rate: str = Query("+0%"),
+    pitch: str = Query("+0Hz"),
 ):
-    selected_voice = VOICES.get(voice, VOICES["female"])
+    selected_voice = VOICES.get(voice, VOICES["bd_male"])
     try:
-        communicate = edge_tts.Communicate(text=text, voice=selected_voice, rate=rate)
+        communicate = edge_tts.Communicate(
+            text=text,
+            voice=selected_voice,
+            rate=rate,
+            pitch=pitch,
+        )
         audio_buffer = io.BytesIO()
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
