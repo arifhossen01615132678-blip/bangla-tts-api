@@ -1,51 +1,96 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বাংলা ও বাংলিশ ভয়েস শেয়ার</title>
+  <title>Bangla Voice Share</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 520px;
-      margin: 20px auto;
-      padding: 16px;
-      background: #f1f5f9;
-      color: #0f172a;
+      max-width: 500px;
+      margin: 16px auto;
+      padding: 14px;
+      background: #0f172a;
+      color: #f8fafc;
     }
     .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #334155;
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 20px;
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .icon-btn {
+      width: auto;
+      padding: 7px 11px;
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .settings-panel {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .settings-panel.open {
+      display: block;
+    }
+    .settings-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      display: block;
     }
     textarea {
       width: 100%;
-      min-height: 115px;
+      min-height: 105px;
       padding: 12px;
-      font-size: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      box-sizing: border-box;
+      font-size: 15px;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f8fafc;
       resize: vertical;
     }
-    .controls {
+    .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
     }
     select, button {
       width: 100%;
-      padding: 11px 12px;
-      font-size: 15px;
+      padding: 11px 10px;
+      font-size: 14px;
       border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      box-sizing: border-box;
+      border: 1px solid #475569;
+    }
+    select {
+      background: #0f172a;
+      color: #f8fafc;
     }
     button {
       border: none;
@@ -54,12 +99,15 @@
       cursor: pointer;
     }
     button:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
     .primary {
       background: #2563eb;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+    .listen {
+      background: #0284c7;
     }
     .share {
       background: #16a34a;
@@ -67,54 +115,75 @@
     .download {
       background: #475569;
     }
-    .bangla-box {
-      margin-top: 12px;
+    .mode-btn {
+      background: #334155;
+    }
+    .mode-btn.active {
+      background: #2563eb;
+    }
+    .preview {
+      margin-top: 10px;
       padding: 10px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #0f172a;
+      border: 1px solid #334155;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
+      color: #e2e8f0;
       min-height: 22px;
     }
     audio {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .status {
       margin-top: 10px;
-      font-size: 13px;
-      color: #475569;
+      font-size: 12px;
+      color: #94a3b8;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>বাংলা / বাংলিশ ভয়েস</h2>
-    <textarea id="textInput" placeholder="এখানে লিখুন: ami bhalo achi বা আমি ভালো আছি"></textarea>
+    <div class="header">
+      <h2>Bangla Voice</h2>
+      <button id="settingsBtn" class="icon-btn" type="button">Settings</button>
+    </div>
 
-    <div class="controls">
+    <div id="settingsPanel" class="settings-panel">
+      <span class="settings-label">Display Mode</span>
+      <div class="row">
+        <button id="fullModeBtn" class="mode-btn active" type="button">Full Screen</button>
+        <button id="floatModeBtn" class="mode-btn" type="button">Floating</button>
+      </div>
+    </div>
+
+    <textarea id="textInput" placeholder="Type Bangla or Banglish (e.g. ami valo achi)"></textarea>
+
+    <div class="row">
       <select id="voiceSelect">
-        <option value="female">মেয়ে কণ্ঠ (নবনীতা)</option>
-        <option value="male">ছেলে কণ্ঠ (প্রদীপ)</option>
+        <option value="female">Female (Nabanita)</option>
+        <option value="male">Male (Pradeep)</option>
       </select>
       <select id="rateSelect">
-        <option value="-15%">ধীর গতি</option>
-        <option value="+0%" selected>স্বাভাবিক গতি</option>
-        <option value="+15%">দ্রুত গতি</option>
+        <option value="-15%">Slow</option>
+        <option value="+0%" selected>Normal</option>
+        <option value="+15%">Fast</option>
       </select>
     </div>
 
-    <button id="makeBtn" class="primary">ভয়েস তৈরি করুন</button>
+    <button id="makeBtn" class="primary" type="button">Generate Voice</button>
 
-    <div id="banglaPreview" class="bangla-box">বাংলা লেখা এখানে দেখাবে...</div>
+    <div id="banglaPreview" class="preview">Bangla text preview...</div>
     <audio id="player" controls hidden></audio>
 
-    <div class="controls">
-      <button id="shareBtn" class="share" disabled>শেয়ার করুন</button>
-      <button id="downloadBtn" class="download" disabled>ডাউনলোড</button>
+    <div class="row-3">
+      <button id="listenBtn" class="listen" type="button" disabled>Listen</button>
+      <button id="shareBtn" class="share" type="button" disabled>Share</button>
+      <button id="downloadBtn" class="download" type="button" disabled>Save</button>
     </div>
 
-    <div id="status" class="status">প্রস্তুত</div>
+    <div id="status" class="status">Ready</div>
   </div>
 
   <script>
@@ -126,10 +195,16 @@
       "/request?text=",
     ].join("");
 
+    const settingsBtn = document.getElementById("settingsBtn");
+    const settingsPanel = document.getElementById("settingsPanel");
+    const fullModeBtn = document.getElementById("fullModeBtn");
+    const floatModeBtn = document.getElementById("floatModeBtn");
+
     const textInput = document.getElementById("textInput");
     const voiceSelect = document.getElementById("voiceSelect");
     const rateSelect = document.getElementById("rateSelect");
     const makeBtn = document.getElementById("makeBtn");
+    const listenBtn = document.getElementById("listenBtn");
     const shareBtn = document.getElementById("shareBtn");
     const downloadBtn = document.getElementById("downloadBtn");
     const banglaPreview = document.getElementById("banglaPreview");
@@ -138,6 +213,31 @@
 
     let readyAudioFile = null;
     let readyAudioUrl = null;
+    let readyAudioBase64 = null;
+
+    settingsBtn.addEventListener("click", () => {
+      settingsPanel.classList.toggle("open");
+    });
+
+    fullModeBtn.addEventListener("click", () => {
+      fullModeBtn.classList.add("active");
+      floatModeBtn.classList.remove("active");
+      if (window.AndroidBridge && window.AndroidBridge.setMode) {
+        window.AndroidBridge.setMode("full");
+      } else {
+        statusEl.textContent = "Full Screen mode selected.";
+      }
+    });
+
+    floatModeBtn.addEventListener("click", () => {
+      floatModeBtn.classList.add("active");
+      fullModeBtn.classList.remove("active");
+      if (window.AndroidBridge && window.AndroidBridge.setMode) {
+        window.AndroidBridge.setMode("floating");
+      } else {
+        statusEl.textContent = "Floating Edge Handle activates inside the Android app.";
+      }
+    });
 
     async function convertBanglish(text) {
       if (!/[a-zA-Z]/.test(text)) return text;
@@ -157,6 +257,18 @@
       return text;
     }
 
+    function blobToBase64(blob) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const out = String(reader.result || "");
+          const idx = out.indexOf(",");
+          resolve(idx >= 0 ? out.slice(idx + 1) : out);
+        };
+        reader.readAsDataURL(blob);
+      });
+    }
+
     function saveFile() {
       if (!readyAudioUrl) return;
       const a = document.createElement("a");
@@ -170,14 +282,15 @@
     makeBtn.addEventListener("click", async () => {
       const raw = textInput.value.trim();
       if (!raw) {
-        statusEl.textContent = "আগে কিছু বাংলা বা বাংলিশ লিখুন।";
+        statusEl.textContent = "Please enter Bangla or Banglish text first.";
         return;
       }
 
       makeBtn.disabled = true;
+      listenBtn.disabled = true;
       shareBtn.disabled = true;
       downloadBtn.disabled = true;
-      statusEl.textContent = "ভয়েস তৈরি হচ্ছে... (প্রথমবার ৩০–৫০ সেকেন্ড লাগতে পারে)";
+      statusEl.textContent = "Generating voice... (first wake-up may take 30-50s)";
 
       try {
         const banglaText = await convertBanglish(raw);
@@ -193,40 +306,71 @@
           encodeURIComponent(rateSelect.value);
 
         const res = await fetch(ttsUrl);
-        if (!res.ok) throw new Error("সার্ভার থেকে অডিও পাওয়া যায়নি");
+        if (!res.ok) {
+          const detail = await res.text().catch(() => "");
+          throw new Error("HTTP " + res.status + " " + detail.slice(0, 120));
+        }
 
         const blob = await res.blob();
-        if (readyAudioUrl) URL.revokeObjectURL(readyAudioUrl);
+        if (!blob.size) throw new Error("Empty audio received");
 
+        if (readyAudioUrl) URL.revokeObjectURL(readyAudioUrl);
         readyAudioUrl = URL.createObjectURL(blob);
         readyAudioFile = new File([blob], "bangla-voice.mp3", {
           type: "audio/mpeg",
         });
+        readyAudioBase64 = await blobToBase64(blob);
 
         player.src = readyAudioUrl;
         player.hidden = false;
-        player.play().catch(() => {});
 
+        listenBtn.disabled = false;
+        listenBtn.textContent = "Listen";
         shareBtn.disabled = false;
         downloadBtn.disabled = false;
-        statusEl.textContent = "ভয়েস প্রস্তুত! এখন শেয়ার করুন বাটনে চাপুন।";
+        statusEl.textContent = "Voice ready. Tap Listen or Share.";
       } catch (err) {
-        statusEl.textContent = "সমস্যা হয়েছে: আবার চেষ্টা করুন।";
+        statusEl.textContent = "Error: " + (err && err.message ? err.message : String(err));
       } finally {
         makeBtn.disabled = false;
       }
     });
 
+    listenBtn.addEventListener("click", () => {
+      if (!readyAudioUrl) return;
+      if (player.paused) {
+        player.play().catch(() => {});
+      } else {
+        player.pause();
+      }
+    });
+
+    player.addEventListener("play", () => {
+      listenBtn.textContent = "Pause";
+    });
+    player.addEventListener("pause", () => {
+      listenBtn.textContent = "Listen";
+    });
+    player.addEventListener("ended", () => {
+      listenBtn.textContent = "Listen";
+    });
+
     shareBtn.addEventListener("click", async () => {
       if (!readyAudioFile) return;
+
+      if (window.AndroidBridge && window.AndroidBridge.shareMp3 && readyAudioBase64) {
+        window.AndroidBridge.shareMp3(readyAudioBase64, "bangla-voice.mp3");
+        statusEl.textContent = "Share menu opened.";
+        return;
+      }
 
       if (navigator.canShare && navigator.canShare({ files: [readyAudioFile] })) {
         try {
           await navigator.share({
             files: [readyAudioFile],
-            title: "বাংলা ভয়েস",
+            title: "Bangla Voice",
           });
-          statusEl.textContent = "শেয়ার সম্পন্ন হয়েছে।";
+          statusEl.textContent = "Shared successfully.";
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
@@ -234,7 +378,7 @@
       }
 
       saveFile();
-      statusEl.textContent = "এই ব্রাউজারে সরাসরি শেয়ার বন্ধ থাকায় অডিওটি ডাউনলোড হয়েছে।";
+      statusEl.textContent = "Direct share unavailable here, file saved instead.";
     });
 
     downloadBtn.addEventListener("click", saveFile);
