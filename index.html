@@ -118,8 +118,13 @@
   </div>
 
   <script>
-        const API_BASE = ["https://", "bangla-tts-api-1htw", ".onrender.com"].join("");
-
+    const API_BASE = ["https://", "bangla-tts-api-1htw", ".onrender.com"].join("");
+    const INPUT_TOOLS_URL = [
+      "https://",
+      "inputtools",
+      ".google.com",
+      "/request?text=",
+    ].join("");
 
     const textInput = document.getElementById("textInput");
     const voiceSelect = document.getElementById("voiceSelect");
@@ -137,8 +142,7 @@
     async function convertBanglish(text) {
       if (!/[a-zA-Z]/.test(text)) return text;
       const url =
-                ["https://", "https://google.com", "/request?text="].join("") +
-
+        INPUT_TOOLS_URL +
         encodeURIComponent(text) +
         "&itc=bn-t-i0-und&num=1";
       try {
