@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা ও বাংলিশ ভয়েস শেয়ার</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 520px;
+      margin: 20px auto;
+      padding: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 115px;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    select, button {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      box-sizing: border-box;
+    }
+    button {
+      border: none;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .primary {
+      background: #2563eb;
+      margin-top: 12px;
+    }
+    .share {
+      background: #16a34a;
+    }
+    .download {
+      background: #475569;
+    }
+    .bangla-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      min-height: 22px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>বাংলা / বাংলিশ ভয়েস</h2>
+    <textarea id="textInput" placeholder="এখানে লিখুন: ami bhalo achi বা আমি ভালো আছি"></textarea>
+
+    <div class="controls">
+      <select id="voiceSelect">
+        <option value="female">মেয়ে কণ্ঠ (নবনীতা)</option>
+        <option value="male">ছেলে কণ্ঠ (প্রদীপ)</option>
+      </select>
+      <select id="rateSelect">
+        <option value="-15%">ধীর গতি</option>
+        <option value="+0%" selected>স্বাভাবিক গতি</option>
+        <option value="+15%">দ্রুত গতি</option>
+      </select>
+    </div>
+
+    <button id="makeBtn" class="primary">ভয়েস তৈরি করুন</button>
+
+    <div id="banglaPreview" class="bangla-box">বাংলা লেখা এখানে দেখাবে...</div>
+    <audio id="player" controls hidden></audio>
+
+    <div class="controls">
+      <button id="shareBtn" class="share" disabled>শেয়ার করুন</button>
+      <button id="downloadBtn" class="download" disabled>ডাউনলোড</button>
+    </div>
+
+    <div id="status" class="status">প্রস্তুত</div>
+  </div>
+
+  <script>
+    const API_BASE = "https://onrender.com";
+
+    const textInput = document.getElementById("textInput");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSelect = document.getElementById("rateSelect");
+    const makeBtn = document.getElementById("makeBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const banglaPreview = document.getElementById("banglaPreview");
+    const player = document.getElementById("player");
+    const statusEl = document.getElementById("status");
+
+    let readyAudioFile = null;
+    let readyAudioUrl = null;
+
+    async function convertBanglish(text) {
+      if (!/[a-zA-Z]/.test(text)) return text;
+      const url =
+        "https://google.com" +
+        encodeURIComponent(text) +
+        "&itc=bn-t-i0-und&num=1";
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data[0] === "SUCCESS" && Array.isArray(data[1])) {
+          return data[1]
+            .map((part) => (part[1] && part[1][0] ? part[1][0] : part[0]))
+            .join("");
+        }
+      } catch (e) {}
+      return text;
+    }
+
+    function saveFile() {
+      if (!readyAudioUrl) return;
+      const a = document.createElement("a");
+      a.href = readyAudioUrl;
+      a.download = "bangla-voice.mp3";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    makeBtn.addEventListener("click", async () => {
+      const raw = textInput.value.trim();
+      if (!raw) {
+        statusEl.textContent = "আগে কিছু বাংলা বা বাংলিশ লিখুন।";
+        return;
+      }
+
+      makeBtn.disabled = true;
+      shareBtn.disabled = true;
+      downloadBtn.disabled = true;
+      statusEl.textContent = "ভয়েস তৈরি হচ্ছে... (প্রথমবার ৩০–৫০ সেকেন্ড লাগতে পারে)";
+
+      try {
+        const banglaText = await convertBanglish(raw);
+        banglaPreview.textContent = banglaText;
+
+        const ttsUrl =
+          API_BASE +
+          "/tts?text=" +
+          encodeURIComponent(banglaText) +
+          "&voice=" +
+          encodeURIComponent(voiceSelect.value) +
+          "&rate=" +
+          encodeURIComponent(rateSelect.value);
+
+        const res = await fetch(ttsUrl);
+        if (!res.ok) throw new Error("সার্ভার থেকে অডিও পাওয়া যায়নি");
+
+        const blob = await res.blob();
+        if (readyAudioUrl) URL.revokeObjectURL(readyAudioUrl);
+
+        readyAudioUrl = URL.createObjectURL(blob);
+        readyAudioFile = new File([blob], "bangla-voice.mp3", {
+          type: "audio/mpeg",
+        });
+
+        player.src = readyAudioUrl;
+        player.hidden = false;
+        player.play().catch(() => {});
+
+        shareBtn.disabled = false;
+        downloadBtn.disabled = false;
+        statusEl.textContent = "ভয়েস প্রস্তুত! এখন শেয়ার করুন বাটনে চাপুন।";
+      } catch (err) {
+        statusEl.textContent = "সমস্যা হয়েছে: আবার চেষ্টা করুন।";
+      } finally {
+        makeBtn.disabled = false;
+      }
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      if (!readyAudioFile) return;
+
+      if (navigator.canShare && navigator.canShare({ files: [readyAudioFile] })) {
+        try {
+          await navigator.share({
+            files: [readyAudioFile],
+            title: "বাংলা ভয়েস",
+          });
+          statusEl.textContent = "শেয়ার সম্পন্ন হয়েছে।";
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      saveFile();
+      statusEl.textContent = "এই ব্রাউজারে সরাসরি শেয়ার বন্ধ থাকায় অডিওটি ডাউনলোড হয়েছে।";
+    });
+
+    downloadBtn.addEventListener("click", saveFile);
+  </script>
+</body>
+</html>
