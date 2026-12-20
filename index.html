@@ -9,8 +9,8 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       max-width: 500px;
-      margin: 16px auto;
-      padding: 14px;
+      margin: 14px auto;
+      padding: 12px;
       background: #0f172a;
       color: #f8fafc;
     }
@@ -26,18 +26,15 @@
       justify-content: space-between;
       margin-bottom: 12px;
     }
-    .header h2 {
-      margin: 0;
-      font-size: 18px;
-    }
-    .icon-btn {
+    .header h2 { margin: 0; font-size: 18px; }
+    .small-btn {
       width: auto;
-      padding: 7px 11px;
+      padding: 6px 11px;
       background: #334155;
       color: #f8fafc;
       border: none;
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -49,19 +46,17 @@
       padding: 12px;
       margin-bottom: 12px;
     }
-    .settings-panel.open {
-      display: block;
-    }
-    .settings-label {
+    .settings-panel.open { display: block; }
+    .label {
       font-size: 12px;
       color: #94a3b8;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
     textarea {
       width: 100%;
-      min-height: 105px;
-      padding: 12px;
+      min-height: 98px;
+      padding: 11px;
       font-size: 15px;
       border: 1px solid #475569;
       border-radius: 12px;
@@ -72,71 +67,60 @@
     .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 9px;
     }
     .row-3 {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 9px;
     }
     select, button {
       width: 100%;
-      padding: 11px 10px;
-      font-size: 14px;
+      padding: 10px 9px;
+      font-size: 13px;
       border-radius: 10px;
       border: 1px solid #475569;
     }
-    select {
-      background: #0f172a;
-      color: #f8fafc;
-    }
+    select { background: #0f172a; color: #f8fafc; }
     button {
       border: none;
       font-weight: 600;
       color: #ffffff;
       cursor: pointer;
     }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .primary {
-      background: #2563eb;
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .primary { background: #2563eb; margin-top: 10px; font-size: 14px; }
+    .listen { background: #0284c7; }
+    .whatsapp { background: #16a34a; }
+    .messenger { background: #0084ff; }
+    .share { background: #6366f1; }
+    .save { background: #475569; }
+    .mode-btn { background: #334155; }
+    .mode-btn.active { background: #2563eb; }
+    .preview-box {
       margin-top: 10px;
-    }
-    .listen {
-      background: #0284c7;
-    }
-    .share {
-      background: #16a34a;
-    }
-    .download {
-      background: #475569;
-    }
-    .mode-btn {
-      background: #334155;
-    }
-    .mode-btn.active {
-      background: #2563eb;
-    }
-    .preview {
-      margin-top: 10px;
-      padding: 10px 12px;
+      padding: 10px 11px;
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 10px;
+    }
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .preview-text {
       font-size: 14px;
       color: #e2e8f0;
-      min-height: 22px;
+      line-height: 1.45;
+      word-break: break-word;
     }
-    audio {
-      width: 100%;
-      margin-top: 10px;
-    }
+    audio { width: 100%; margin-top: 9px; }
     .status {
-      margin-top: 10px;
+      margin-top: 9px;
       font-size: 12px;
       color: #94a3b8;
       word-break: break-word;
@@ -147,45 +131,64 @@
   <div class="card">
     <div class="header">
       <h2>Bangla Voice</h2>
-      <button id="settingsBtn" class="icon-btn" type="button">Settings</button>
+      <button id="settingsBtn" class="small-btn" type="button">Settings</button>
     </div>
 
     <div id="settingsPanel" class="settings-panel">
-      <span class="settings-label">Display Mode</span>
+      <span class="label">Display Mode</span>
       <div class="row">
         <button id="fullModeBtn" class="mode-btn active" type="button">Full Screen</button>
         <button id="floatModeBtn" class="mode-btn" type="button">Floating</button>
       </div>
     </div>
 
-    <textarea id="textInput" placeholder="Type Bangla or Banglish (e.g. ami valo achi)"></textarea>
+    <textarea id="textInput" placeholder="Type Bangla or Banglish (e.g. ami onek khushi ajke)"></textarea>
+
+    <select id="voiceSelect" style="margin-top: 9px;">
+      <option value="bd_male" selected>BD Male (Pradeep)</option>
+      <option value="bd_female">BD Female (Nabanita)</option>
+      <option value="in_male">IN Male (Bashkar)</option>
+      <option value="in_female">IN Female (Tanishaa)</option>
+    </select>
 
     <div class="row">
-      <select id="voiceSelect">
-        <option value="female">Female (Nabanita)</option>
-        <option value="male">Male (Pradeep)</option>
-      </select>
       <select id="rateSelect">
-        <option value="-15%">Slow</option>
-        <option value="+0%" selected>Normal</option>
-        <option value="+15%">Fast</option>
+        <option value="-12%">Slow Speed</option>
+        <option value="+0%" selected>Normal Speed</option>
+        <option value="+12%">Fast Speed</option>
+      </select>
+      <select id="pitchSelect">
+        <option value="-4Hz">Deep Tone</option>
+        <option value="+0Hz" selected>Natural Tone</option>
+        <option value="+4Hz">Bright Tone</option>
       </select>
     </div>
 
     <button id="makeBtn" class="primary" type="button">Generate Voice</button>
 
-    <div id="banglaPreview" class="preview">Bangla text preview...</div>
+    <div class="preview-box">
+      <div class="preview-top">
+        <span class="label" style="margin:0;">Bangla Text with Emoji</span>
+        <button id="copyTextBtn" class="small-btn" type="button" disabled>Copy Text</button>
+      </div>
+      <div id="banglaPreview" class="preview-text">Converted Bangla will appear here...</div>
+    </div>
+
     <audio id="player" controls hidden></audio>
+
+    <div class="row">
+      <button id="waBtn" class="whatsapp" type="button" disabled>WhatsApp</button>
+      <button id="msBtn" class="messenger" type="button" disabled>Messenger</button>
+    </div>
 
     <div class="row-3">
       <button id="listenBtn" class="listen" type="button" disabled>Listen</button>
       <button id="shareBtn" class="share" type="button" disabled>Share</button>
-      <button id="downloadBtn" class="download" type="button" disabled>Save</button>
+      <button id="saveBtn" class="save" type="button" disabled>Save</button>
     </div>
 
     <div id="status" class="status">Ready</div>
   </div>
-
   <script>
     const API_BASE = ["https://", "bangla-tts-api-lhtw", ".onrender.com"].join("");
     const INPUT_TOOLS_URL = [
@@ -195,30 +198,56 @@
       "/request?text=",
     ].join("");
 
-    const settingsBtn = document.getElementById("settingsBtn");
-    const settingsPanel = document.getElementById("settingsPanel");
-    const fullModeBtn = document.getElementById("fullModeBtn");
-    const floatModeBtn = document.getElementById("floatModeBtn");
-
-    const textInput = document.getElementById("textInput");
-    const voiceSelect = document.getElementById("voiceSelect");
-    const rateSelect = document.getElementById("rateSelect");
-    const makeBtn = document.getElementById("makeBtn");
-    const listenBtn = document.getElementById("listenBtn");
-    const shareBtn = document.getElementById("shareBtn");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const banglaPreview = document.getElementById("banglaPreview");
-    const player = document.getElementById("player");
-    const statusEl = document.getElementById("status");
+    const el = (id) => document.getElementById(id);
+    const settingsBtn = el("settingsBtn");
+    const settingsPanel = el("settingsPanel");
+    const fullModeBtn = el("fullModeBtn");
+    const floatModeBtn = el("floatModeBtn");
+    const textInput = el("textInput");
+    const voiceSelect = el("voiceSelect");
+    const rateSelect = el("rateSelect");
+    const pitchSelect = el("pitchSelect");
+    const makeBtn = el("makeBtn");
+    const copyTextBtn = el("copyTextBtn");
+    const banglaPreview = el("banglaPreview");
+    const player = el("player");
+    const waBtn = el("waBtn");
+    const msBtn = el("msBtn");
+    const listenBtn = el("listenBtn");
+    const shareBtn = el("shareBtn");
+    const saveBtn = el("saveBtn");
+    const statusEl = el("status");
 
     let readyAudioFile = null;
     let readyAudioUrl = null;
     let readyAudioBase64 = null;
+    let copyableBangla = "";
 
-    settingsBtn.addEventListener("click", () => {
-      settingsPanel.classList.toggle("open");
-    });
+    const EMOJI_RULES = [
+      { re: /(হাহা|হাসি|মজা|জোকস|ফানি|খুশি|আনন্দ|দারুণ|অসাধারণ|সুন্দর|ভালো লাগ)/i, em: "😊" },
+      { re: /(দুঃখ|মন খারাপ|কষ্ট|কান্না|একা|মিস কর|সরি|দুঃখিত|ক্ষমা)/i, em: "😔" },
+      { re: /(ভালোবাস|ভালবাস|লাভ|জান|প্রিয়|আদর|হৃদয়|মন)/i, em: "❤️" },
+      { re: /(রাগ|বিরক্ত|ফালতু|বাজে|ঝগড়া|থামো)/i, em: "😠" },
+      { re: /(অবাক|সত্যি|ওয়াও|আরে বাহ|বিশ্বাস)/i, em: "😮" },
+      { re: /(ধন্যবাদ|থ্যাংক|শুকরিয়া|দোয়া|আলহামদুলিল্লাহ|মাশাআল্লাহ)/i, em: "🤲" },
+      { re: /(সালাম|আসসালামু|হ্যালো|হাই|শুভ সকাল|শুভ রাত্রি)/i, em: "👋" },
+      { re: /(ঘুম|ক্লান্ত|অলস)/i, em: "😴" },
+      { re: /(অসুস্থ|জ্বর|ব্যথা|শরীর খারাপ)/i, em: "🤒" },
+      { re: /(\?|কি|কী|কেন|কোথায়|কখন|কেমন)/i, em: "🤔" }
+    ];
 
+    function addMoodEmoji(bnText) {
+      const picked = [];
+      for (const rule of EMOJI_RULES) {
+        if (rule.re.test(bnText) && !picked.includes(rule.em)) {
+          picked.push(rule.em);
+          if (picked.length === 2) break;
+        }
+      }
+      return bnText + " " + (picked.length ? picked.join("") : "🙂");
+    }
+
+    settingsBtn.addEventListener("click", () => settingsPanel.classList.toggle("open"));
     fullModeBtn.addEventListener("click", () => {
       fullModeBtn.classList.add("active");
       floatModeBtn.classList.remove("active");
@@ -228,7 +257,6 @@
         statusEl.textContent = "Full Screen mode selected.";
       }
     });
-
     floatModeBtn.addEventListener("click", () => {
       floatModeBtn.classList.add("active");
       fullModeBtn.classList.remove("active");
@@ -241,17 +269,12 @@
 
     async function convertBanglish(text) {
       if (!/[a-zA-Z]/.test(text)) return text;
-      const url =
-        INPUT_TOOLS_URL +
-        encodeURIComponent(text) +
-        "&itc=bn-t-i0-und&num=1";
+      const url = INPUT_TOOLS_URL + encodeURIComponent(text) + "&itc=bn-t-i0-und&num=1";
       try {
         const res = await fetch(url);
         const data = await res.json();
         if (data[0] === "SUCCESS" && Array.isArray(data[1])) {
-          return data[1]
-            .map((part) => (part[1] && part[1][0] ? part[1][0] : part[0]))
-            .join("");
+          return data[1].map((p) => (p[1] && p[1][0] ? p[1][0] : p[0])).join("");
         }
       } catch (e) {}
       return text;
@@ -259,13 +282,12 @@
 
     function blobToBase64(blob) {
       return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const out = String(reader.result || "");
-          const idx = out.indexOf(",");
-          resolve(idx >= 0 ? out.slice(idx + 1) : out);
+        const r = new FileReader();
+        r.onloadend = () => {
+          const s = String(r.result || "");
+          resolve(s.includes(",") ? s.split(",")[1] : s);
         };
-        reader.readAsDataURL(blob);
+        r.readAsDataURL(blob);
       });
     }
 
@@ -279,56 +301,61 @@
       a.remove();
     }
 
+    copyTextBtn.addEventListener("click", async () => {
+      if (!copyableBangla) return;
+      try {
+        await navigator.clipboard.writeText(copyableBangla);
+      } catch (e) {
+        const t = document.createElement("textarea");
+        t.value = copyableBangla;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        t.remove();
+      }
+      copyTextBtn.textContent = "Copied";
+      statusEl.textContent = "Bangla text with emoji copied.";
+      setTimeout(() => (copyTextBtn.textContent = "Copy Text"), 1500);
+    });
+
     makeBtn.addEventListener("click", async () => {
       const raw = textInput.value.trim();
       if (!raw) {
-        statusEl.textContent = "Please enter Bangla or Banglish text first.";
+        statusEl.textContent = "Please type Bangla or Banglish text first.";
         return;
       }
-
       makeBtn.disabled = true;
-      listenBtn.disabled = true;
-      shareBtn.disabled = true;
-      downloadBtn.disabled = true;
-      statusEl.textContent = "Generating voice... (first wake-up may take 30-50s)";
+      [waBtn, msBtn, listenBtn, shareBtn, saveBtn, copyTextBtn].forEach((b) => (b.disabled = true));
+      statusEl.textContent = "Generating voice...";
 
       try {
-        const banglaText = await convertBanglish(raw);
-        banglaPreview.textContent = banglaText;
+        const cleanBangla = await convertBanglish(raw);
+        copyableBangla = addMoodEmoji(cleanBangla);
+        banglaPreview.textContent = copyableBangla;
+        copyTextBtn.disabled = false;
 
         const ttsUrl =
           API_BASE +
-          "/tts?text=" +
-          encodeURIComponent(banglaText) +
-          "&voice=" +
-          encodeURIComponent(voiceSelect.value) +
-          "&rate=" +
-          encodeURIComponent(rateSelect.value);
+          "/tts?text=" + encodeURIComponent(cleanBangla) +
+          "&voice=" + encodeURIComponent(voiceSelect.value) +
+          "&rate=" + encodeURIComponent(rateSelect.value) +
+          "&pitch=" + encodeURIComponent(pitchSelect.value);
 
         const res = await fetch(ttsUrl);
-        if (!res.ok) {
-          const detail = await res.text().catch(() => "");
-          throw new Error("HTTP " + res.status + " " + detail.slice(0, 120));
-        }
-
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const blob = await res.blob();
-        if (!blob.size) throw new Error("Empty audio received");
+        if (!blob.size) throw new Error("Empty audio");
 
         if (readyAudioUrl) URL.revokeObjectURL(readyAudioUrl);
         readyAudioUrl = URL.createObjectURL(blob);
-        readyAudioFile = new File([blob], "bangla-voice.mp3", {
-          type: "audio/mpeg",
-        });
+        readyAudioFile = new File([blob], "bangla-voice.mp3", { type: "audio/mpeg" });
         readyAudioBase64 = await blobToBase64(blob);
 
         player.src = readyAudioUrl;
         player.hidden = false;
-
-        listenBtn.disabled = false;
         listenBtn.textContent = "Listen";
-        shareBtn.disabled = false;
-        downloadBtn.disabled = false;
-        statusEl.textContent = "Voice ready. Tap Listen or Share.";
+        [waBtn, msBtn, listenBtn, shareBtn, saveBtn].forEach((b) => (b.disabled = false));
+        statusEl.textContent = "Ready. Copy text or share voice.";
       } catch (err) {
         statusEl.textContent = "Error: " + (err && err.message ? err.message : String(err));
       } finally {
@@ -338,50 +365,35 @@
 
     listenBtn.addEventListener("click", () => {
       if (!readyAudioUrl) return;
-      if (player.paused) {
-        player.play().catch(() => {});
-      } else {
-        player.pause();
-      }
+      if (player.paused) player.play().catch(() => {});
+      else player.pause();
     });
+    player.addEventListener("play", () => (listenBtn.textContent = "Pause"));
+    player.addEventListener("pause", () => (listenBtn.textContent = "Listen"));
+    player.addEventListener("ended", () => (listenBtn.textContent = "Listen"));
 
-    player.addEventListener("play", () => {
-      listenBtn.textContent = "Pause";
-    });
-    player.addEventListener("pause", () => {
-      listenBtn.textContent = "Listen";
-    });
-    player.addEventListener("ended", () => {
-      listenBtn.textContent = "Listen";
-    });
-
-    shareBtn.addEventListener("click", async () => {
+    async function sendAudio(target) {
       if (!readyAudioFile) return;
-
-      if (window.AndroidBridge && window.AndroidBridge.shareMp3 && readyAudioBase64) {
-        window.AndroidBridge.shareMp3(readyAudioBase64, "bangla-voice.mp3");
-        statusEl.textContent = "Share menu opened.";
+      if (window.AndroidBridge && window.AndroidBridge.shareMp3To && readyAudioBase64) {
+        window.AndroidBridge.shareMp3To(readyAudioBase64, "bangla-voice.mp3", target);
         return;
       }
-
       if (navigator.canShare && navigator.canShare({ files: [readyAudioFile] })) {
         try {
-          await navigator.share({
-            files: [readyAudioFile],
-            title: "Bangla Voice",
-          });
-          statusEl.textContent = "Shared successfully.";
+          await navigator.share({ files: [readyAudioFile], title: "Bangla Voice" });
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
       }
-
       saveFile();
       statusEl.textContent = "Direct share unavailable here, file saved instead.";
-    });
+    }
 
-    downloadBtn.addEventListener("click", saveFile);
+    waBtn.addEventListener("click", () => sendAudio("whatsapp"));
+    msBtn.addEventListener("click", () => sendAudio("messenger"));
+    shareBtn.addEventListener("click", () => sendAudio("any"));
+    saveBtn.addEventListener("click", saveFile);
   </script>
 </body>
 </html>
